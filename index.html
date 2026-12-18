@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f243d" />
+  <title>Akademia Masażu MED.22 – Technik Masażysta</title>
+  <style>
+    :root {
+      --navy: #0f243d;
+      --navy-light: #1a3a5f;
+      --teal: #0d9488;
+      --teal-light: #14b8a6;
+      --teal-soft: #e6f7f5;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 36, 61, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 36, 61, 0.18);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .brand h1 { font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
+    .brand p { font-size: 0.72rem; color: #cbd5e1; }
+
+    .xp-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #5eead4;
+    }
+
+    /* Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Hero Progress */
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #fff;
+      border: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .hero h2 { font-size: 1.2rem; font-weight: 700; }
+    .hero p { font-size: 0.85rem; color: #cbd5e1; }
+
+    .progress-bar-wrap {
+      background: rgba(255,255,255,0.16);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--teal-light), #5eead4);
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    /* Module Tiles */
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.18s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tile:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+    .tile h3 { font-size: 0.98rem; color: var(--navy); font-weight: 700; }
+    .tile p { font-size: 0.8rem; color: var(--muted); }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      padding: 10px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.16s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .btn-soft {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+      color: var(--teal);
+    }
+    .btn-green {
+      background: var(--green-soft);
+      border-color: #86efac;
+      color: var(--green);
+    }
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: var(--amber);
+    }
+
+    /* Pills / Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Inputs */
+    input[type="search"], input[type="text"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    /* Flashcards 3D */
+    .scene {
+      perspective: 1100px;
+      height: 250px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .card-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+    }
+    .card-3d.is-flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      border-color: var(--teal);
+      background: #f0fdfa;
+    }
+    .card-term { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .card-def { font-size: 0.96rem; color: var(--text); }
+    .card-hint { position: absolute; bottom: 12px; font-size: 0.74rem; color: var(--muted); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .btn-row-3 { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; }
+
+    /* Quiz / Exams */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .timer-pill {
+      background: var(--amber-soft);
+      color: var(--amber);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .quiz-q { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      font-weight: 500;
+      background: #f8fafc;
+    }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 600; }
+    .opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 600; }
+    .explain-box {
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin: 12px 0;
+      display: none;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); }
+
+    /* Coffee banner */
+    .coffee-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .coffee-box h4 { color: #92400e; font-size: 0.95rem; }
+    .coffee-box p { color: #b45309; font-size: 0.8rem; }
+    .coffee-btn {
+      background: #f59e0b;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -2px 12px rgba(15, 36, 61, 0.06);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 6px 2px;
+      font-size: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .nav-btn .ico { font-size: 1.2rem; }
+    .nav-btn.active { color: var(--teal); background: var(--teal-soft); }
+
+    .list-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .list-item:last-child { border-bottom: none; }
+    .list-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .list-term { font-weight: 700; color: var(--navy); }
+    .fav-btn { background: none; border: none; padding: 2px 6px; font-size: 1.1rem; color: var(--muted); }
+    .fav-btn.active { color: #f59e0b; }
+
+    .sim-step { margin-bottom: 12px; }
+    .sim-label { font-weight: 700; font-size: 0.82rem; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .sim-option-container { display: grid; gap: 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">TM</div>
+      <div>
+        <h1>Akademia Masażu MED.22</h1>
+        <p>Technik masażysta • Nauka i egzamin</p>
+      </div>
+    </div>
+    <div class="xp-pill" id="xpPill">Poz. 1 • 0 XP</div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. START / CENTRUM CODZIENNEJ NAUKI -->
+  <section id="view-home" class="view active">
+    <div class="card hero">
+      <div class="hero-top">
+        <div>
+          <h2>Centrum codziennej nauki</h2>
+          <p>Twój postęp przygotowania do kwalifikacji MED.22</p>
+        </div>
+        <button class="btn-primary" onclick="go('exams')">Rozpocznij egzamin</button>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="heroProgressFill"></div>
+      </div>
+      <div class="hero-stats">
+        <span id="heroMastered">Opanowane pojęcia: 0 / 0</span>
+        <span id="heroPct">0%</span>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="tile" onclick="go('academy')">
+        <div class="tile-icon">📚</div>
+        <h3>Akademia MED.22</h3>
+        <p>Anatomia palpacyjna, mięśnie, kości i wyszukiwarka</p>
+      </div>
+      <div class="tile" onclick="go('practice')">
+        <div class="tile-icon">🧩</div>
+        <h3>Praktyka</h3>
+        <p>Symulacje zabiegów, przypadki i generator planów</p>
+      </div>
+      <div class="tile" onclick="go('exams')">
+        <div class="tile-icon">📝</div>
+        <h3>Egzaminator</h3>
+        <p>Arkusze z licznikiem czasu i wyjaśnieniami</p>
+      </div>
+      <div class="tile" onclick="go('planner')">
+        <div class="tile-icon">🗒️</div>
+        <h3>Notatki i praktyki</h3>
+        <p>Dziennik praktyk, checklisty i ulubione</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">Fiszka dnia</span>
+        <h3 id="dailyTerm" style="color:var(--navy);margin-bottom:6px;"></h3>
+        <p id="dailyDef" style="font-size:0.88rem;color:var(--muted);"></p>
+      </div>
+      <div class="card">
+        <span class="tag">Wyzwanie tygodnia</span>
+        <h3 style="color:var(--navy);margin-bottom:6px;">Powtórz 10 pojęć i rozwiąż 1 arkusz</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">Za każdą opanowaną fiszkę +10 XP, za ukończony egzamin +50 XP.</p>
+        <button class="btn-soft" onclick="go('academy')">Idź do fiszek</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Pytanie dnia</span>
+      <div id="dailyQuestionBox"></div>
+    </div>
+
+    <div class="coffee-box">
+      <div>
+        <h4>Podoba Ci się Akademia Masażu?</h4>
+        <p>Platforma jest darmowa. Możesz wesprzeć rozwój kolejnych modułów.</p>
+      </div>
+      <a class="coffee-btn" href="https://buycoffee.to/" target="_blank" rel="noopener">Postaw kawę ☕</a>
+    </div>
+  </section>
+
+  <!-- 2. AKADEMIA MED.22 -->
+  <section id="view-academy" class="view">
+    <h2 class="section-title">Akademia MED.22</h2>
+    <p class="section-sub">Anatomia palpacyjna, fizjonomika, układ kostno-mięśniowy i wyszukiwarka.</p>
+
+    <div class="chips" id="academyCats"></div>
+
+    <div class="card">
+      <div class="quiz-meta">
+        <span id="fcMetaCat">Dział</span>
+        <span id="fcCounter">1 / 1</span>
+      </div>
+      <div class="scene" onclick="flipCard()">
+        <div class="card-3d" id="card3d">
+          <div class="card-face">
+            <div class="tag" id="fcTag"></div>
+            <div class="card-term" id="fcTerm"></div>
+            <div class="card-hint">Dotknij, aby obrócić fiszkę</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="tag">Definicja</div>
+            <div class="card-def" id="fcDef"></div>
+            <div class="card-hint">Dotknij, aby wrócić</div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-amber" onclick="markCard(false)">Powtórz</button>
+        <button class="btn-green" onclick="markCard(true)">Umiem ✓ (+10 XP)</button>
+      </div>
+      <div class="btn-row-3">
+        <button onclick="prevCard()">←</button>
+        <button onclick="shuffleCards()">Losuj kolejność</button>
+        <button onclick="nextCard()">→</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--navy);margin-bottom:10px;">Wyszukiwarka pojęć</h3>
+      <input type="search" id="glossarySearch" placeholder="Szukaj pojęcia (np. żwacz, MOS, kość czołowa, drenaż)..." oninput="renderGlossary()" />
+      <div id="glossaryList"></div>
+    </div>
+  </section>
+
+  <!-- 3. PRAKTYKA MASAŻYSTY -->
+  <section id="view-practice" class="view">
+    <h2 class="section-title">Praktyka masażysty</h2>
+    <p class="section-sub">Symulacje zabiegowe krok po kroku, dobór chwytów, wskazania i przeciwwskazania.</p>
+
+    <div class="card" id="simWizard">
+      <span class="tag">Symulacja zadania praktycznego</span>
+      <h3 style="color:var(--navy);margin-bottom:6px;">Przypadek: Napięciowy ból głowy i bruksizm</h3>
+      <p style="font-size:0.9rem;margin-bottom:14px;color:var(--muted);">
+        Pacjent lat 36 zgłasza przewlekłe napięcia w okolicy skroniowo-żuchwowej, sztywność karku i poranne bóle głowy. W wywiadzie stres i praca biurowa.
+      </p>
+
+      <!-- KROK 1 -->
+      <div class="sim-step" id="simStep1">
+        <div class="sim-label">Krok 1: Palpacja i lokalizacja struktur (Który mięsień bezpośrednio odpowiada za zaciskanie szczęk?)</div>
+        <div class="sim-option-container">
+          <button class="opt-btn" onclick="simStep(1, false)">A. Mięsień szeroki szyi (platysma).</button>
+          <button class="opt-btn" onclick="simStep(1, true)">B. Mięsień żwacz (musculus masseter).</button>
+          <button class="opt-btn" onclick="simStep(1, false)">C. Mięsień naramienny.</button>
+        </div>
+      </div>
+
+      <!-- KROK 2 -->
+      <div class="sim-step" id="simStep2" style="display:none;">
+        <div class="sim-label">Krok 2: Dobór technik (Wskaż główne techniki pracy z obszarem głowy i szyi)</div>
+        <div class="sim-option-container">
+          <button class="opt-btn" onclick="simStep(2, true)">A. Głaskanie, rozcieranie podłużne/okrężne, ugniatanie chwytami szczypcowymi, rozluźnianie powięziowe.</button>
+          <button class="opt-btn" onclick="simStep(2, false)">B. Intensywne oklepywanie (tapotement) bezpośrednio na kość czołową.</button>
+          <button class="opt-btn" onclick="simStep(2, false)">C. Gwałtowna trakcja kręgosłupa szyjnego bez wcześniejszego rozgrzania tkanek.</button>
+        </div>
+      </div>
+
+      <!-- KROK 3 -->
+      <div class="sim-step" id="simStep3" style="display:none;">
+        <div class="sim-label">Krok 3: BHP i przeciwwskazania (Na co musisz zwrócić szczególną uwagę przy pracy w okolicy szyi?)</div>
+        <div class="sim-option-container">
+          <button class="opt-btn" onclick="simStep(3, true)">A. Unikanie ucisku na tętnicę szyjną i kąt żuchwy; kontrola dolegliwości bólowych.</button>
+          <button class="opt-btn" onclick="simStep(3, false)">B. Stosowanie dużej ilości oliwki rozgrzewającej z mocnymi składnikami chemicznymi.</button>
+          <button class="opt-btn" onclick="simStep(3, false)">C. Pytanie o historię chorób nie jest istotne w przypadku masażu relaksacyjnego.</button>
+        </div>
+      </div>
+
+      <div class="explain-box" id="simExplain" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- GENERATOR -->
+    <div class="card">
+      <span class="tag">Generator planu masażu</span>
+      <h3 style="color:var(--navy);margin-bottom:10px;">Utwórz protokół zabiegowy</h3>
+      <div class="grid-2" style="margin-bottom:6px;">
+        <div>
+          <label style="font-size:0.8rem;font-weight:700;color:var(--muted);">Cel masażu</label>
+          <select id="genGoal">
+            <option value="Rozluźnienie mięśniowo-powięziowe grzbietu i karku">Rozluźnienie mięśniowo-powięziowe</option>
+            <option value="Drenaż limfatyczny / redukcja obrzęków">Drenaż limfatyczny</option>
+            <option value="Masaż sportowy – przedstartowy / potreningowy">Masaż sportowy</option>
+            <option value="Masaż klasyczny całościowy">Masaż klasyczny</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.8rem;font-weight:700;color:var(--muted);">Czas trwania</label>
+          <select id="genTime">
+            <option value="30 minut">30 minut (częściowy)</option>
+            <option value="60 minut" selected>60 minut</option>
+            <option value="90 minut">90 minut</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="generatePlan()">Wygeneruj protokół zabiegowy</button>
+      <div id="genOutput" style="margin-top:12px;"></div>
+    </div>
+
+    <h3 style="color:var(--navy);margin:14px 0 8px;">Przykładowe procedury</h3>
+    <div class="grid-2" id="scenariosList"></div>
+  </section>
+
+  <!-- 4. EGZAMINATOR MED.22 -->
+  <section id="view-exams" class="view">
+    <h2 class="section-title">Egzaminator MED.22</h2>
+    <p class="section-sub">Egzaminy próbne z licznikiem czasu, losowaniem pytań i historią wyników.</p>
+    <div id="examSelector"></div>
+    <div id="examRunner" style="display:none;"></div>
+  </section>
+
+  <!-- 5. NOTATKI, ULUBIONE I PLANER PRAKTYK -->
+  <section id="view-planner" class="view">
+    <h2 class="section-title">Notatki i dziennik praktyk</h2>
+    <p class="section-sub">Zapisuj własne obserwacje palpacyjne, chwyty i odhaczaj umiejętności z praktyk.</p>
+
+    <div class="card">
+      <span class="tag">Własne notatki</span>
+      <textarea id="userNotes" rows="4" placeholder="Zapisz własne uwagi o palpacji, napięciach tkanek lub trudnych przypadkach..."></textarea>
+      <button class="btn-primary" onclick="saveNotes()">Zapisz notatki</button>
+      <span id="notesSaved" style="font-size:0.8rem;color:var(--green);margin-left:10px;"></span>
+    </div>
+
+    <div class="card">
+      <span class="tag">Checklista umiejętności (praktyki)</span>
+      <div id="checklistWrap"></div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Ulubione pojęcia</span>
+      <div id="favList"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="go('home')"><span class="ico">🏠</span><span>Start</span></button>
+  <button class="nav-btn" onclick="go('academy')"><span class="ico">📚</span><span>Akademia</span></button>
+  <button class="nav-btn" onclick="go('practice')"><span class="ico">🧩</span><span>Praktyka</span></button>
+  <button class="nav-btn" onclick="go('exams')"><span class="ico">📝</span><span>Egzamin</span></button>
+  <button class="nav-btn" onclick="go('planner')"><span class="ico">🗒️</span><span>Planer</span></button>
+</nav>
+
+<script>
+const TERMS = [
+  { id: 1, cat: "Anatomia palpacyjna i mięśnie", term: "Mięsień żwacz (m. masseter)", def: "Silny mięsień żucia biegnący od łuku jarzmowego do kąta żuchwy. W palpacji dostępny zewnętrznie na gałęzi żuchwy i wewnątrzustnie." },
+  { id: 2, cat: "Anatomia palpacyjna i mięśnie", term: "Mięsień MOS (mostkowo-obojczynowo-sutkowy)", def: "Kluczowy rotator i stabilizator głowy. Stanowi granicę trójkątów szyi. Palpacja wymaga ostrożności ze względu na naczynia krwionośne." },
+  { id: 3, cat: "Anatomia palpacyjna i mięśnie", term: "Mięsień czworoboczny (m. trapezius)", def: "Dzieli się na część zstępującą (karkową), poprzeczną i wstępującą. Odpowiada za ruchy łopatki i stabilizację kręgosłupa piersiowego/szyjnego." },
+  { id: 4, cat: "Anatomia palpacyjna i mięśnie", term: "Mięsień najszerszy grzbietu", def: "Duży mięsień powierzchowny grzbietu. Odpowiada za przywodzenie, prostowanie i rotację wewnętrzną ramienia." },
+
+  { id: 5, cat: "Fizjonomia i kości czaszki", term: "Kość czołowa i kości ciemieniowe", def: "Kościec sklepienia czaszki. W masażu twarzy palpacyjnie opracowuje się przyczepy czepca ścięgnistego na łuku brwiowym." },
+  { id: 6, cat: "Fizjonomia i kości czaszki", term: "Kość skroniowa i wyrostek sutkowaty", def: "Miejsce przyczepu mięśnia MOS i mięśni żwaczowych. Istotny punkt orientacyjny w palpacji głowy i szyi." },
+  { id: 7, cat: "Fizjonomia i kości czaszki", term: "Żuchwa (mandibula) i kość jarzmowa", def: "Kluczowe punkty kostne w pracy z mimiką oraz bruksizmem. Łuk jarzmowy stanowi górną granicę dla mięśnia żwacza." },
+  { id: 8, cat: "Fizjonomia i kości czaszki", term: "Kość gnykowa", def: "Kość nieposiadająca połączeń stawowych z innymi kośćmi. Punkt orientacyjny dla pracy z przednią grupą mięśni szyi." },
+
+  { id: 9, cat: "Mechanizmy i techniki masażu", term: "Głaskanie (effleurage)", def: "Technika wprowadzająca i kończąca. Powierzchowne lub głębokie ruchy posuwiste zgodne z przebiegiem naczyń krwionośnych i chłonnych." },
+  { id: 10, cat: "Mechanizmy i techniki masażu", term: "Rozcieranie (friction)", def: "Technika kolista lub poprzeczna. Działa na głębsze warstwy tkanek, rozbija zrosty, przekrwia i przyspiesza wchłanianie wysięków." },
+  { id: 11, cat: "Mechanizmy i techniki masażu", term: "Ugniatanie (petrissage)", def: "Chwyty szczypcowe, podłużne lub poprzeczne. Głęboka technika wpływowa, poprawiająca trofikę mięśni i wymianę metaboliczną." },
+  { id: 12, cat: "Mechanizmy i techniki masażu", term: "Oklepywanie (tapotement / wibracja)", def: "Techniki intermitujące (siekające, dłoniowe, miotełkowe). W zależności od intensywności działają pobudzająco lub rozluźniająco." },
+
+  { id: 13, cat: "Fizjologia i wskazania", term: "Drenaż limfatyczny", def: "Specjalistyczny masaż omijający okolicę węzłów chłonnych, ukierunkowany na odprowadzenie chłonki i redukcję obrzęków. Stosuje się lekki, rytmiczny nacisk." },
+  { id: 14, cat: "Fizjologia i wskazania", term: "Punkt spustowy (Trigger Point)", def: "Nadwrażliwe miejsce w obrębie pasma mięśniowo-powięziowego, wywołujące ból rzutowany przy ucisku. Wymaga techniki izometrycznej lub ucisku." },
+  { id: 15, cat: "Fizjologia i wskazania", term: "Hipertonus vs. Hipotonus", def: "Hipertonus – wzmożone napięcie mięśniowe (wskazanie do technik rozluźniających). Hipotonus – obniżone napięcie (wskazanie do technik stymulujących)." },
+
+  { id: 16, cat: "BHP i przeciwwskazania", term: "Bezwzględne przeciwwskazania do masażu", def: "Stany ostre zapalne, gorączka, świeże urazy (złamania, zerwania), nowotwory złośliwe, zaawansowana osteoporoza, zakrzepica." },
+  { id: 17, cat: "BHP i przeciwwskazania", term: "Zasady ergonomii masażysty", def: "Praca z wykorzystaniem ciężaru własnego ciała, właściwa wysokość stołu, stabilna postawa, dbałość o nadgarstki i stawy łokciowe." }
+];
+
+const SCENARIOS = [
+  { tag: "Głowa i szyja", title: "Masaż w bruksizmie", time: "45 min", desc: "Praca z mięśniem żwaczem (również wewnątrzustnie przez rękawiczkę), skroniowym i MOS. Cel: rozluźnienie nadaktywnych mięśni żucia, redukcja bólu skroni." },
+  { tag: "Kręgosłup", title: "Odcinek lędźwiowo-krzyżowy", time: "45 min", desc: "Rozluźnienie prostowników grzbietu, czworobocznego lędźwi i pośladkowego wielkiego. Cel: zniesienie bólu pochodzenia mięśniowego, poprawa ruchomości." },
+  { tag: "Drenaż", title: "Drenaż kończyny dolnej", time: "50 min", desc: "Opracowanie węzłów chłonnych pachwinowych (otwarcie), następnie udrażnianie uda i podudzia technikami przepychającymi. Cel: redukcja obrzęku." },
+  { tag: "Sport", title: "Masaż potreningowy (regeneracyjny)", time: "60 min", desc: "Użycie technik ugniatania i rozcierania w celu przyspieszenia usuwania metabolitów z pracujących grup mięśniowych. Cel: szybsza regeneracja." }
+];
+
+const EXAMS = [
+  {
+    id: "med22-1",
+    title: "Arkusz próbny 1: Anatomia palpacyjna i techniki chwytów",
+    timeSec: 600,
+    questions: [
+      { q: "Który mięsień jest głównym rotatorem i stabilizatorem głowy, wymagającym ostrożności przy palpacji ze względu na przebieg naczyń szyjnych?", opts: ["Mięsień naramienny", "Mięsień MOS (mostkowo-obojczykowo-sutkowy)", "Mięsień czworoboczny", "Mięsień piersiowy większy"], ans: 1, exp: "Mięsień MOS (mostkowo-obojczykowo-sutkowy) dzieli szyję na trójkąty i sąsiaduje z powrózkiem naczyniowo-nerwowym." },
+      { q: "Główny cel stosowania techniki ugniatania (petrissage) to:", opts: ["Jedynie powierzchniowe rozgrzanie skóry", "Poprawa trofiki mięśni i wymiany metabolicznej", "Złuszczanie naskórka", "Zamknięcie porów skórnych"], ans: 1, exp: "Ugniatanie to głęboka technika wpływająca na metabolizm i odżywienie włókien mięśniowych." },
+      { q: "Podczas masażu twarzy, w okolicy łuku jarzmowego, palpacyjnie opracowujemy przyczepy mięśnia:", opts: ["Pochyłego przedniego", "Żwacza (m. masseter)", "Dwugłowego uda", "Najszerszego grzbietu"], ans: 1, exp: "Żwacz przyczepia się m.in. do łuku jarzmowego." },
+      { q: "Który z wymienionych czynników jest bezwzględnym przeciwwskazaniem do wykonania klasycznego masażu?", opts: ["Łagodne zmęczenie fizyczne", "Przewlekłe napięcie mięśniowe", "Ostrze zapalenie i gorączka", "Zalecenie lekarza"], ans: 2, exp: "W stanach ostrych zapalnych oraz przy gorączce zabieg jest bezwzględnie przeciwwskazany." },
+      { q: "Technika drenażu limfatycznego wymaga:", opts: ["Dużej siły nacisku w kierunku dosercowym", "Lekkiego, rytmicznego nacisku w kierunku ujść żylnych", "Szybkiego oklepywania tkanek", "Rozcierania poprzecznego z użyciem dużej ilości maści kapsaicynowej"], ans: 1, exp: "Drenaż opiera się na delikatnych, rytmicznych chwytach przesuwających chłonkę." }
+    ]
+  },
+  {
+    id: "med22-2",
+    title: "Arkusz próbny 2: Fizjologia, biomechanika i BHP",
+    timeSec: 600,
+    questions: [
+      { q: "Nadwrażliwe miejsce w obrębie pasma mięśniowo-powięziowego, dające ból rzutowany przy ucisku, to:", opts: ["Wysepka kostna", "Punkt spustowy (Trigger Point)", "Bruzda międzytkankowa", "Węzeł chłonny"], ans: 1, exp: "Definicja punktu spustowego obejmuje obecność pasma napięciowego oraz ból rzutowany." },
+      { q: "Jaka jest podstawowa zasada ergonomii masażysty podczas pracy?", opts: ["Praca wyłącznie siłą rąk i nadgarstków", "Wykorzystywanie ciężaru własnego ciała i stabilna postawa", "Praca w pozycji siedzącej bez kontaktu z pacjentem", "Trzymanie kończyn górnych w pełnym wyproście"], ans: 1, exp: "Ergonomia nakazuje przenoszenie obciążeń na duże grupy mięśniowe i wykorzystywanie masy ciała masażysty." },
+      { q: "W jakim kierunku wykonuje się powierzchowne głaskanie w masażu klasycznym kończyny?", opts: ["Rozpoczynamy od obwodu w kierunku dosercowym", "Wyłącznie poprzecznie do przebiegu włókien", "Odśrodkowo, bez względu na układ naczyń", "Rozpoczynamy od dołu podkolanowego do stopy"], ans: 0, exp: "Głaskanie oraz masaż klasyczny podążają zgodnie z przebiegiem naczyń krwionośnych i limfatycznych w kierunku dosercowym." },
+      { q: "Który mięsień grzbietu jest największym powierzchownym mięśniem tej okolicy?", opts: ["Mięsień czworoboczny lędźwi", "Mięsień najszerszy grzbietu", "Mięsień podgrzebieniowy", "Mięsień naramienny"], ans: 1, exp: "Najszerszy grzbietu zajmuje znaczną część dolnej i bocznej partii pleców." },
+      { q: "Działanie drenażu limfatycznego opiera się na:", opts: ["Stymulacji receptorów bólowych", "Resorpcji płynu tkankowego i stymulacji angiogenezy", "Przepychaniu chłonki w kierunku zgodnym z anatomią naczyń chłonnych", "Głębokim rozbijaniu zrostów mięśniowych"], ans: 2, exp: "Celem jest usprawnienie odpływu chłonki w jej naturalnych kierunkach fizjologicznych." }
+    ]
+  }
+];
+
+const CHECKLIST = [
+  "Przeprowadzenie wywiadu przedzabiegowego i wykluczenie przeciwwskazań",
+  "Ocena palpacyjna napięcia mięśniowego i zakresu ruchu",
+  "Zastosowanie chwytów głaskania i rozcierania (etap rozgrzewki)",
+  "Wykonanie chwytów ugniatania i wibracji zgodnie z anatomią mięśnia",
+  "Zastosowanie ergonomicznej postawy i ochrona własnych stawów",
+  "Ukończenie zabiegu chwytami wyciszającymi i instruktażem po-zabiegowym"
+];
+
+// State
+let mastered = JSON.parse(localStorage.getItem("med22_mastered") || "[]");
+let favs = JSON.parse(localStorage.getItem("med22_favs") || "[]");
+let xp = parseInt(localStorage.getItem("med22_xp") || "0", 10);
+let examHistory = JSON.parse(localStorage.getItem("med22_history") || "[]");
+let checks = JSON.parse(localStorage.getItem("med22_checks") || "[]");
+
+let activeCat = "Wszystkie";
+let deck = [...TERMS];
+let fcIndex = 0;
+let timerInterval = null;
+let curExam = null, qIdx = 0, score = 0, answered = false, timeLeft = 0;
+
+function addXP(val) {
+  xp += val;
+  localStorage.setItem("med22_xp", xp);
+  updateStats();
+}
+
+function updateStats() {
+  const lvl = Math.floor(xp / 100) + 1;
+  document.getElementById("xpPill").textContent = `Poz. ${lvl} • ${xp} XP`;
+  const pct = Math.round((mastered.length / TERMS.length) * 100);
+  document.getElementById("heroProgressFill").style.width = `${pct}%`;
+  document.getElementById("heroMastered").textContent = `Opanowane pojęcia: ${mastered.length} / ${TERMS.length}`;
+  document.getElementById("heroPct").textContent = `${pct}%`;
+}
+
+function go(view) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(`view-${view}`).classList.add("active");
+  const idx = ["home", "academy", "practice", "exams", "planner"].indexOf(view);
+  if (idx >= 0) document.querySelectorAll(".nav-btn")[idx].classList.add("active");
+  if (view === "exams") renderExamSelector();
+  if (view === "planner") renderFavs();
+  resetSim();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* Home widgets */
+function initHome() {
+  const day = new Date().getDate();
+  const daily = TERMS[day % TERMS.length];
+  document.getElementById("dailyTerm").textContent = daily.term;
+  document.getElementById("dailyDef").textContent = daily.def;
+
+  const q = EXAMS[0].questions[day % EXAMS[0].questions.length];
+  const box = document.getElementById("dailyQuestionBox");
+  box.innerHTML = `<p style="font-weight:700;color:var(--navy);margin-bottom:8px;">${q.q}</p>` +
+    q.opts.map((o, i) => `<button class="opt-btn" onclick="answerDaily(this, ${i === q.ans}, '${q.exp.replace(/'/g, "\\'")}')">${o}</button>`).join("") +
+    `<div class="explain-box" id="dailyExp"></div>`;
+}
+
+function answerDaily(btn, ok, exp) {
+  if (btn.parentElement.dataset.done) return;
+  btn.parentElement.dataset.done = "1";
+  btn.classList.add(ok ? "correct" : "wrong");
+  const e = document.getElementById("dailyExp");
+  e.innerHTML = (ok ? "<strong>Brawo! (+15 XP)</strong> " : "<strong>Wyjaśnienie:</strong> ") + exp;
+  e.style.display = "block";
+  if (ok) addXP(15);
+}
+
+/* Academy & Flashcards */
+function renderCats() {
+  const cats = ["Wszystkie", ...new Set(TERMS.map(t => t.cat))];
+  document.getElementById("academyCats").innerHTML = cats.map(c =>
+    `<button class="chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  deck = cat === "Wszystkie" ? [...TERMS] : TERMS.filter(t => t.cat === cat);
+  fcIndex = 0;
+  renderCats();
+  renderCard();
+  renderGlossary();
+}
+
+function renderCard() {
+  const t = deck[fcIndex];
+  document.getElementById("card3d").classList.remove("is-flipped");
+  document.getElementById("fcMetaCat").textContent = mastered.includes(t.id) ? "✓ Opanowane" : "Do nauki";
+  document.getElementById("fcCounter").textContent = `${fcIndex + 1} / ${deck.length}`;
+  document.getElementById("fcTag").textContent = t.cat;
+  document.getElementById("fcTerm").textContent = t.term;
+  document.getElementById("fcDef").textContent = t.def;
+}
+
+function flipCard() { document.getElementById("card3d").classList.toggle("is-flipped"); }
+function nextCard() { fcIndex = (fcIndex + 1) % deck.length; renderCard(); }
+function prevCard() { fcIndex = (fcIndex - 1 + deck.length) % deck.length; renderCard(); }
+function shuffleCards() {
+  deck.sort(() => Math.random() - 0.5);
+  fcIndex = 0;
+  renderCard();
+}
+
+function markCard(know) {
+  const id = deck[fcIndex].id;
+  if (know) {
+    if (!mastered.includes(id)) {
+      mastered.push(id);
+      addXP(10);
+    }
+  } else {
+    mastered = mastered.filter(x => x !== id);
+  }
+  localStorage.setItem("med22_mastered", JSON.stringify(mastered));
+  updateStats();
+  nextCard();
+}
+
+function renderGlossary() {
+  const q = document.getElementById("glossarySearch").value.toLowerCase();
+  const list = TERMS.filter(t =>
+    (activeCat === "Wszystkie" || t.cat === activeCat) &&
+    (!q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q))
+  );
+  document.getElementById("glossaryList").innerHTML = list.map(t => `
+    <div class="list-item">
+      <div class="list-item-head">
+        <span class="list-term">${t.term}</span>
+        <button class="fav-btn ${favs.includes(t.id) ? "active" : ""}" onclick="toggleFav(${t.id})">${favs.includes(t.id) ? "★" : "☆"}</button>
+      </div>
+      <div style="font-size:0.86rem;color:var(--muted);">${t.def}</div>
+    </div>
+  `).join("") || `<p style="color:var(--muted);font-size:0.88rem;">Brak wyników.</p>`;
+}
+
+function toggleFav(id) {
+  favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  localStorage.setItem("med22_favs", JSON.stringify(favs));
+  renderGlossary();
+  renderFavs();
+}
+
+/* Practice & Simulation */
+function simStep(stepNum, isOk) {
+  if (!isOk) {
+    const e = document.getElementById("simExplain");
+    e.innerHTML = "<strong>Uwaga:</strong> To podejście narusza zasady anatomii, ergonomii lub BHP. Przeanalizuj budowę i właściwe techniki masażu.";
+    e.style.display = "block";
+    e.style.borderColor = "var(--red)";
+    return;
+  }
+  
+  document.getElementById(`simStep${stepNum}`).style.display = "none";
+  if (stepNum < 3) {
+    document.getElementById(`simStep${stepNum + 1}`).style.display = "block";
+    document.getElementById("simExplain").style.display = "none";
+  } else {
+    const e = document.getElementById("simExplain");
+    e.innerHTML = "<strong>Gratulacje!</strong> Przeprowadziłeś prawidłową symulację. Zlokalizowałeś struktury, dobrałeś właściwe techniki (rozluźnianie, opracowanie punktów) i uwzględniłeś kwestie BHP. (+50 XP)";
+    e.style.display = "block";
+    e.style.borderColor = "var(--green)";
+    addXP(50);
+  }
+}
+
+function resetSim() {
+  for (let i = 2; i <= 3; i++) document.getElementById(`simStep${i}`).style.display = "none";
+  document.getElementById("simStep1").style.display = "block";
+  document.getElementById("simExplain").style.display = "none";
+}
+
+function renderScenarios() {
+  document.getElementById("scenariosList").innerHTML = SCENARIOS.map(s => `
+    <div class="card" style="margin-bottom:0;">
+      <span class="tag">${s.tag} • ${s.time}</span>
+      <h4 style="color:var(--navy);margin-bottom:4px;">${s.title}</h4>
+      <p style="font-size:0.85rem;color:var(--muted);">${s.desc}</p>
+    </div>
+  `).join("");
+}
+
+function generatePlan() {
+  const goal = document.getElementById("genGoal").value;
+  const time = document.getElementById("genTime").value;
+  const text = `PROTOKÓŁ ZABIEGOWY MASAŻU (${time})
+Cel: ${goal}
+
+1. Wywiad i oględziny (3-5 min): wykluczenie przeciwwskazań, określenie napięć.
+2. Etap przygotowawczy (5-10 min): powierzchnowe głaskanie, rozgrzanie tkanek.
+3. Etap zasadniczy:
+   - Rozcieranie i ugniatanie (opracowanie głównych grup mięśniowych).
+   - Wibracja i oklepywanie (zgodnie z założeniami celu zabiegu).
+4. Etap końcowy: drenaż w kierunku węzłów chłonnych, powierzchowne głaskanie wyciszające, relaksacja.`;
+  document.getElementById("genOutput").innerHTML = `<textarea rows="9" style="background:#f8fafc;">${text}</textarea>`;
+}
+
+/* Exams */
+function renderExamSelector() {
+  clearInterval(timerInterval);
+  document.getElementById("examRunner").style.display = "none";
+  const el = document.getElementById("examSelector");
+  el.style.display = "block";
+  const historyHtml = examHistory.length ? `
+    <div class="card">
+      <span class="tag">Historia wyników</span>
+      ${examHistory.slice(0, 5).map(h => `<div class="list-item" style="display:flex;justify-content:space-between;font-size:0.86rem;"><span>${h.title}</span><strong style="color:${h.pct >= 50 ? "var(--green)" : "var(--red)"};">${h.pct}% (${h.date})</strong></div>`).join("")}
+    </div>` : "";
+  el.innerHTML = `<div class="grid-2">${EXAMS.map(ex => `
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <span class="tag">${ex.questions.length} pytań • 10 min</span>
+        <h3 style="color:var(--navy);margin-bottom:6px;">${ex.title}</h3>
+      </div>
+      <div class="btn-row" style="margin-top:10px;margin-bottom:0;">
+        <button class="btn-primary" onclick="startExam('${ex.id}', false)">Start</button>
+        <button class="btn-soft" onclick="startExam('${ex.id}', true)">Losuj pytania</button>
+      </div>
+    </div>`).join("")}</div>${historyHtml}`;
+}
+
+function startExam(id, shuffle) {
+  const base = EXAMS.find(e => e.id === id);
+  curExam = { ...base, questions: [...base.questions] };
+  if (shuffle) curExam.questions.sort(() => Math.random() - 0.5);
+  qIdx = 0; score = 0; timeLeft = curExam.timeSec;
+  document.getElementById("examSelector").style.display = "none";
+  document.getElementById("examRunner").style.display = "block";
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const tEl = document.getElementById("examTimer");
+    if (tEl) {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      tEl.textContent = `⏱ ${m}:${s}`;
+    }
+    if (timeLeft <= 0) finishExam();
+  }, 1000);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = curExam.questions[qIdx];
+  const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+  const s = String(timeLeft % 60).padStart(2, "0");
+  document.getElementById("examRunner").innerHTML = `
+    <div class="card">
+      <div class="quiz-meta">
+        <span>Pytanie ${qIdx + 1} / ${curExam.questions.length}</span>
+        <span class="timer-pill" id="examTimer">⏱ ${m}:${s}</span>
+      </div>
+      <div class="quiz-q">${q.q}</div>
+      ${q.opts.map((o, i) => `<button class="opt-btn" id="qopt-${i}" onclick="answerExam(${i})">${o}</button>`).join("")}
+      <div class="explain-box" id="examExplain"></div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button onclick="renderExamSelector()">Przerwij</button>
+        <button class="btn-primary" id="examNextBtn" style="display:none;" onclick="nextExamQ()">${qIdx + 1 < curExam.questions.length ? "Następne →" : "Zakończ"}</button>
+      </div>
+    </div>`;
+}
+
+function answerExam(i) {
+  if (answered) return;
+  answered = true;
+  const q = curExam.questions[qIdx];
+  if (i === q.ans) score++;
+  q.opts.forEach((_, idx) => {
+    const b = document.getElementById(`qopt-${idx}`);
+    if (idx === q.ans) b.classList.add("correct");
+    else if (idx === i) b.classList.add("wrong");
+  });
+  const e = document.getElementById("examExplain");
+  e.innerHTML = `<strong>Wyjaśnienie:</strong> ${q.exp}`;
+  e.style.display = "block";
+  document.getElementById("examNextBtn").style.display = "block";
+}
+
+function nextExamQ() {
+  qIdx++;
+  if (qIdx < curExam.questions.length) renderQuestion();
+  else finishExam();
+}
+
+function finishExam() {
+  clearInterval(timerInterval);
+  const pct = Math.round((score / curExam.questions.length) * 100);
+  examHistory.unshift({ title: curExam.title, pct, date: new Date().toLocaleDateString("pl-PL") });
+  localStorage.setItem("med22_history", JSON.stringify(examHistory.slice(0, 10)));
+  addXP(50);
+  document.getElementById("examRunner").innerHTML = `
+    <div class="card" style="text-align:center;padding:28px;">
+      <div style="font-weight:800;color:${pct >= 50 ? "var(--green)" : "var(--red)"};">${pct >= 50 ? "ZALICZONE ✓" : "DO POWTÓRKI"}</div>
+      <div style="font-size:2.6rem;font-weight:800;color:var(--navy);margin:6px 0;">${pct}%</div>
+      <p style="color:var(--muted);margin-bottom:16px;">Wynik: ${score} / ${curExam.questions.length} (+50 XP)</p>
+      <button class="btn-primary" onclick="renderExamSelector()">Wróć do arkuszy</button>
+    </div>`;
+}
+
+/* Planner & Notes */
+function saveNotes() {
+  localStorage.setItem("med22_notes", document.getElementById("userNotes").value);
+  const s = document.getElementById("notesSaved");
+  s.textContent = "Zapisano ✓";
+  setTimeout(() => s.textContent = "", 2000);
+}
+
+function renderChecklist() {
+  document.getElementById("checklistWrap").innerHTML = CHECKLIST.map((item, i) => `
+    <label class="check-item">
+      <input type="checkbox" ${checks.includes(i) ? "checked" : ""} onchange="toggleCheck(${i})" />
+      <span>${item}</span>
+    </label>
+  `).join("");
+}
+
+function toggleCheck(i) {
+  checks = checks.includes(i) ? checks.filter(x => x !== i) : [...checks, i];
+  localStorage.setItem("med22_checks", JSON.stringify(checks));
+}
+
+function renderFavs() {
+  const list = TERMS.filter(t => favs.includes(t.id));
+  document.getElementById("favList").innerHTML = list.length
+    ? list.map(t => `<div class="list-item"><div class="list-term">${t.term}</div><div style="font-size:0.85rem;color:var(--muted);">${t.def}</div></div>`).join("")
+    : `<p style="font-size:0.86rem;color:var(--muted);">Brak ulubionych pojęć. Kliknij gwiazdkę ☆ w Akademii.</p>`;
+}
+
+// Init
+document.getElementById("userNotes").value = localStorage.getItem("med22_notes") || "";
+updateStats();
+initHome();
+renderCats();
+renderCard();
+renderGlossary();
+renderScenarios();
+renderChecklist();
+renderFavs();
+</script>
+</body>
+</html>
